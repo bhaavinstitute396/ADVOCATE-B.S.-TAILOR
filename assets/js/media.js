@@ -690,11 +690,16 @@
         return i && i.published !== false && i.title;
       });
       if (!published.length) {
-        var emptyBox = buildEmptyState(
-          'Media coverage will be added here.',
-          'Verified newspaper cuttings, news channel appearances, interviews, and professional photographs of Advocate B.S. Tailor will be published in the Media & Press archive.'
+        var emptyBox = el('div', 'md:col-span-3 py-6 text-center flex flex-col items-center gap-3');
+        emptyBox.appendChild(createIcon('newspaper', 'text-[24px] text-antique-gold-text'));
+        emptyBox.appendChild(el('h3', 'font-headline text-headline-sm text-on-surface', 'Media coverage will be added here.'));
+        emptyBox.appendChild(
+          el(
+            'p',
+            'font-body text-body-md text-on-surface-variant max-w-xl',
+            'Verified newspaper cuttings, news channel appearances, recorded interviews, and authentic photographs featuring Advocate B.S. Tailor will be published in the Media & Press archive.'
+          )
         );
-        emptyBox.classList.add('md:col-span-3');
         container.appendChild(emptyBox);
         return;
       }
