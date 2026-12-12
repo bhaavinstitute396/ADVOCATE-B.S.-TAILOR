@@ -228,6 +228,15 @@
   animation: heroFadeUp 580ms var(--ease-luxury) var(--word-delay, 140ms) both;
 }
 
+.hero-word--1 { --word-delay: 80ms; }
+.hero-word--2 { --word-delay: 120ms; }
+.hero-word--3 { --word-delay: 160ms; }
+.hero-word--4 { --word-delay: 200ms; }
+.hero-word--5 { --word-delay: 240ms; }
+.hero-word--6 { --word-delay: 280ms; }
+.hero-word--7 { --word-delay: 320ms; }
+.hero-word--8 { --word-delay: 360ms; }
+
 .hero-subtitle {
   animation: heroFadeUp 600ms var(--ease-luxury) 320ms both;
 }
@@ -239,6 +248,9 @@
 .hero-cta-item {
   animation: heroFadeUp 560ms var(--ease-luxury) var(--cta-delay, 520ms) both;
 }
+
+.hero-cta--1 { --cta-delay: 500ms; }
+.hero-cta--2 { --cta-delay: 580ms; }
 
 .hero-meta {
   animation: heroFadeUp 600ms var(--ease-luxury) 580ms both;
@@ -253,17 +265,20 @@
     linear-gradient(
       90deg,
       #101D35 0%,
-      rgba(16, 29, 53, 0.95) 34%,
-      rgba(16, 29, 53, 0.72) 52%,
-      rgba(16, 29, 53, 0.16) 71%,
-      rgba(16, 29, 53, 0.24) 100%
+      rgba(16, 29, 53, 0.88) 12%,
+      rgba(16, 29, 53, 0.34) 28%,
+      rgba(16, 29, 53, 0) 46%,
+      rgba(16, 29, 53, 0.14) 88%,
+      rgba(16, 29, 53, 0.55) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(16, 29, 53, 0.70) 0%,
-      rgba(16, 29, 53, 0.08) 22%,
-      rgba(16, 29, 53, 0.06) 76%,
-      rgba(16, 29, 53, 0.78) 100%
+      #101D35 0%,
+      rgba(16, 29, 53, 0.45) 8%,
+      rgba(16, 29, 53, 0) 18%,
+      rgba(16, 29, 53, 0) 74%,
+      rgba(16, 29, 53, 0.72) 89%,
+      #101D35 100%
     );
 }
 
@@ -442,6 +457,22 @@ details[open] .faq-chevron {
   animation: modalPanelIn 280ms var(--ease-luxury) both;
 }
 
+/* 7b. Media & Press Lightbox Zoom Stage */
+.media-lightbox-stage {
+  overflow: auto;
+}
+
+.media-lightbox-img {
+  transition: transform 240ms var(--ease-luxury);
+  transform-origin: center center;
+}
+
+.media-filter-tab {
+  transition: background-color var(--dur-ui) var(--ease-luxury),
+    color var(--dur-ui) var(--ease-luxury),
+    border-color var(--dur-ui) var(--ease-luxury);
+}
+
 /* 8. Accessibility: Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -481,6 +512,8 @@ details[open] .faq-chevron {
   .site-header,
   .nav-link::after,
   .mobile-drawer,
+  .media-lightbox-img,
+  .media-filter-tab,
   details .faq-chevron {
     opacity: 1 !important;
     transform: none !important;

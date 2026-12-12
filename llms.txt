@@ -3,6 +3,7 @@
 > Official informational portfolio of Advocate B.S. Tailor, Practising Advocate before the Rajasthan High Court in Jaipur, Rajasthan, India.
 
 ## Verified Profile Facts
+- Official Website: https://bs-tailor-advocate.vercel.app/
 - Professional Name: ADVOCATE B.S. TAILOR
 - Full Name: Bhawani Shanker Tailor
 - Designation: Practising Advocate
@@ -20,12 +21,13 @@
 - Constitutional Law: Writ petitions under Articles 226 and 227 of the Constitution of India, Fundamental Rights enforcement, administrative law review, and public law proceedings.
 
 ## Pages
-- Home: /index.html
-- About & Experience: /about.html
-- Practice Areas & Legal Insights: /practice-areas.html
-- Contact Chambers: /contact.html
-- Legal Disclaimer: /disclaimer.html
-- Privacy Policy: /privacy-policy.html
+- Home: https://bs-tailor-advocate.vercel.app/
+- About & Experience: https://bs-tailor-advocate.vercel.app/about
+- Practice Areas & Legal Insights: https://bs-tailor-advocate.vercel.app/practice-areas
+- Media & Press Coverage: https://bs-tailor-advocate.vercel.app/media
+- Contact Chambers: https://bs-tailor-advocate.vercel.app/contact
+- Legal Disclaimer: https://bs-tailor-advocate.vercel.app/disclaimer
+- Privacy Policy: https://bs-tailor-advocate.vercel.app/privacy-policy
 
 ## Professional Conduct Notice
 This website is strictly informational in accordance with Bar Council of India rules. It is not an advertisement, solicitation of legal work, or legal advice. Office street address, email address, and Bar Council enrolment number are intentionally omitted until verified and published by the Advocate.

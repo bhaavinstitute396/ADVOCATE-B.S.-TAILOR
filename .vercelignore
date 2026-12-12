@@ -1,0 +1,14 @@
+# Exclude local Node dev server, local enquiry logs, design notes, and Stitch source archives from Vercel production deployment
+server.js
+data/
+.env
+.env.*
+chambers_legal_portfolio_design_system.md
+home_desktop/
+home_mobile/
+about_experience_desktop/
+about_experience_mobile/
+practice_areas_legal_insights_desktop/
+practice_areas_legal_insights_mobile/
+contact_desktop/
+contact_mobile/

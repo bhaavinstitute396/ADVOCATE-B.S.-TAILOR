@@ -616,6 +616,7 @@
         if (copyFeedback) {
           copyFeedback.hidden = true;
         }
+        window.dispatchEvent(new CustomEvent('chambers:enquiry_validated', { detail: { subject: payload.subject } }));
       });
 
       if (copyBtn && summaryText) {
@@ -637,6 +638,49 @@
     });
   }
 
+  /* 8. Privacy-Respecting Analytics & Conversion Event Readiness (GA4 Ready) */
+  function initAnalyticsTracking() {
+    const cfg = window.CHAMBERS_ANALYTICS_CONFIG || {};
+    const gaId = typeof cfg.ga4MeasurementId === 'string' ? cfg.ga4MeasurementId.trim() : '';
+    const dntEnabled = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    if (!gaId || !/^G-[A-Z0-9]{6,}$/i.test(gaId) || dntEnabled) {
+      return;
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId, { anonymize_ip: true });
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+    document.head.appendChild(script);
+
+    const track = (eventName, params) => {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params || {});
+      }
+    };
+
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      if (href.startsWith('tel:')) {
+        track('chambers_phone_click', { link_text: link.textContent.trim() });
+      } else if (href.includes('wa.me/')) {
+        track('chambers_whatsapp_click', { link_text: link.textContent.trim() });
+      } else if (href === '/contact' || href === '#contact') {
+        track('chambers_contact_cta_click', { link_text: link.textContent.trim() });
+      }
+    });
+
+    window.addEventListener('chambers:enquiry_validated', (event) => {
+      track('chambers_enquiry_validated', event.detail || {});
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initStickyHeader();
     initMobileMenu();
@@ -646,5 +690,6 @@
     initInsightFilters();
     initInsightModal();
     initEnquiryForms();
+    initAnalyticsTracking();
   });
 })();

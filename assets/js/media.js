@@ -1,0 +1,722 @@
+/**
+ * Chambers of Advocate B.S. Tailor — Media & Press Gallery, Filters, Zoom Lightbox & Video Player
+ * Strict DOM construction via textContent (zero innerHTML string injection).
+ */
+(function () {
+  'use strict';
+
+  var CATEGORY_LABELS = {
+    all: 'All Media',
+    newspaper: 'Newspaper Coverage',
+    'news-channel': 'News Channel Features',
+    'video-interviews': 'Video Interviews',
+    photographs: 'Photographs',
+    events: 'Events & Professional Moments'
+  };
+
+  function safeUrl(url) {
+    var helpers = window.CHAMBERS_MEDIA_CATALOG && window.CHAMBERS_MEDIA_CATALOG.helpers;
+    if (helpers && helpers.isSafeMediaUrl(url)) return url.trim();
+    return '';
+  }
+
+  function extractYtId(url) {
+    var helpers = window.CHAMBERS_MEDIA_CATALOG && window.CHAMBERS_MEDIA_CATALOG.helpers;
+    return helpers ? helpers.extractYouTubeId(url) : null;
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (typeof text === 'string') node.textContent = text;
+    return node;
+  }
+
+  function createIcon(name, className) {
+    var span = el('span', 'material-symbols-outlined ' + (className || ''), name);
+    span.setAttribute('aria-hidden', 'true');
+    return span;
+  }
+
+  function formatDateDisplay(isoOrText) {
+    if (!isoOrText || typeof isoOrText !== 'string') return '';
+    var d = new Date(isoOrText);
+    if (!Number.isNaN(d.getTime()) && /^\d{4}-\d{2}-\d{2}/.test(isoOrText.trim())) {
+      return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+    return isoOrText.trim();
+  }
+
+  function getPublishedItems() {
+    var catalog = window.CHAMBERS_MEDIA_CATALOG;
+    if (!catalog || !Array.isArray(catalog.items)) return [];
+    return catalog.items.filter(function (item) {
+      return item && item.published !== false && item.title;
+    });
+  }
+
+  async function resolveCatalogItems() {
+    var catalog = window.CHAMBERS_MEDIA_CATALOG;
+    var items = getPublishedItems();
+    if (catalog && typeof catalog.endpoint === 'string' && catalog.endpoint.trim()) {
+      try {
+        var res = await fetch(catalog.endpoint, { headers: { Accept: 'application/json' } });
+        if (res.ok) {
+          var payload = await res.json();
+          if (payload && Array.isArray(payload.items)) {
+            return payload.items.filter(function (i) {
+              return i && i.published !== false && i.title;
+            });
+          }
+        }
+      } catch {
+        // Keep static catalog items gracefully on static hosting
+      }
+    }
+    return items;
+  }
+
+  /* -------------------------------------------------------------
+   * Lightbox Controller (Newspaper Clippings & Photographs + Zoom)
+   * ----------------------------------------------------------- */
+  function createLightboxController() {
+    var modal = document.getElementById('media-lightbox-modal');
+    if (!modal) return null;
+
+    var imgEl = document.getElementById('media-lightbox-img');
+    var catEl = document.getElementById('media-lightbox-category');
+    var titleEl = document.getElementById('media-lightbox-title');
+    var metaEl = document.getElementById('media-lightbox-meta');
+    var descEl = document.getElementById('media-lightbox-desc');
+    var sourceLinkEl = document.getElementById('media-lightbox-source');
+    var zoomLabelEl = document.getElementById('media-lightbox-zoom-label');
+    var zoomInBtn = document.getElementById('media-lightbox-zoom-in');
+    var zoomOutBtn = document.getElementById('media-lightbox-zoom-out');
+    var zoomResetBtn = document.getElementById('media-lightbox-zoom-reset');
+    var closeBtn = document.getElementById('media-lightbox-close');
+    var lastTrigger = null;
+    var scale = 1;
+
+    function applyZoom(nextScale) {
+      scale = Math.max(1, Math.min(2.5, Number(nextScale.toFixed(2))));
+      if (imgEl) {
+        imgEl.style.transform = 'scale(' + scale + ')';
+        imgEl.style.cursor = scale > 1 ? 'zoom-out' : 'zoom-in';
+      }
+      if (zoomLabelEl) {
+        zoomLabelEl.textContent = Math.round(scale * 100) + '%';
+      }
+    }
+
+    function open(item, trigger) {
+      var imgSrc = safeUrl(item.imageUrl);
+      if (!imgSrc) return;
+      lastTrigger = trigger || document.activeElement;
+      if (imgEl) {
+        imgEl.src = imgSrc;
+        imgEl.alt = item.altText || item.title;
+      }
+      if (catEl) {
+        catEl.textContent =
+          (CATEGORY_LABELS[item.category] || 'Media Coverage') +
+          (item.publicationOrChannel ? ' · ' + item.publicationOrChannel : '');
+      }
+      if (titleEl) titleEl.textContent = item.title || '';
+      if (metaEl) metaEl.textContent = formatDateDisplay(item.publicationDate);
+      if (descEl) {
+        descEl.textContent = item.description || '';
+        descEl.hidden = !item.description;
+      }
+      if (sourceLinkEl) {
+        var extUrl = safeUrl(item.sourceUrl);
+        if (extUrl && /^https?:\/\//i.test(extUrl)) {
+          sourceLinkEl.href = extUrl;
+          sourceLinkEl.hidden = false;
+        } else {
+          sourceLinkEl.removeAttribute('href');
+          sourceLinkEl.hidden = true;
+        }
+      }
+      applyZoom(1);
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function close() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if (imgEl) imgEl.removeAttribute('src');
+      applyZoom(1);
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    }
+
+    if (zoomInBtn) zoomInBtn.addEventListener('click', function () { applyZoom(scale + 0.5); });
+    if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () { applyZoom(scale - 0.5); });
+    if (zoomResetBtn) zoomResetBtn.addEventListener('click', function () { applyZoom(1); });
+    if (imgEl) {
+      imgEl.addEventListener('click', function () {
+        applyZoom(scale > 1 ? 1 : 1.75);
+      });
+    }
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === '+' || e.key === '=') applyZoom(scale + 0.5);
+      else if (e.key === '-') applyZoom(scale - 0.5);
+      else if (e.key === '0') applyZoom(1);
+    });
+
+    return { open: open, close: close };
+  }
+
+  /* -------------------------------------------------------------
+   * Accessible Video Modal Controller (MP4 & Verified YouTube)
+   * ----------------------------------------------------------- */
+  function createVideoController() {
+    var modal = document.getElementById('media-video-modal');
+    if (!modal) return null;
+
+    var stage = document.getElementById('media-video-stage');
+    var catEl = document.getElementById('media-video-category');
+    var titleEl = document.getElementById('media-video-title');
+    var metaEl = document.getElementById('media-video-meta');
+    var descEl = document.getElementById('media-video-desc');
+    var sourceLinkEl = document.getElementById('media-video-source');
+    var closeBtn = document.getElementById('media-video-close');
+    var lastTrigger = null;
+
+    function open(item, trigger) {
+      if (!stage) return;
+      lastTrigger = trigger || document.activeElement;
+      stage.replaceChildren();
+
+      var ytId = item.mediaType === 'youtube' ? extractYtId(item.videoUrl) : null;
+      var mp4Src = item.mediaType === 'mp4' ? safeUrl(item.videoUrl) : '';
+
+      if (ytId) {
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + ytId + '?rel=0&modestbranding=1&autoplay=0';
+        iframe.title = item.title || 'Advocate B.S. Tailor Video Feature';
+        iframe.className = 'w-full aspect-video bg-black border-0';
+        iframe.setAttribute(
+          'allow',
+          'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
+        );
+        iframe.allowFullscreen = true;
+        stage.appendChild(iframe);
+      } else if (mp4Src) {
+        var video = document.createElement('video');
+        video.src = mp4Src;
+        video.controls = true;
+        video.preload = 'metadata';
+        video.playsInline = true;
+        // Strict rule: never autoplay videos with sound
+        video.autoplay = false;
+        video.muted = false;
+        if (safeUrl(item.imageUrl)) {
+          video.poster = safeUrl(item.imageUrl);
+        }
+        video.setAttribute('aria-label', item.title || 'Video player');
+        video.className = 'w-full max-h-[68vh] bg-black';
+        stage.appendChild(video);
+      } else {
+        var fallback = el(
+          'p',
+          'p-8 text-center font-body text-body-md text-ivory/80',
+          'Video source is currently unavailable.'
+        );
+        stage.appendChild(fallback);
+      }
+
+      if (catEl) {
+        catEl.textContent =
+          (CATEGORY_LABELS[item.category] || 'Video Feature') +
+          (item.publicationOrChannel ? ' · ' + item.publicationOrChannel : '');
+      }
+      if (titleEl) titleEl.textContent = item.title || '';
+      if (metaEl) metaEl.textContent = formatDateDisplay(item.publicationDate);
+      if (descEl) {
+        descEl.textContent = item.description || '';
+        descEl.hidden = !item.description;
+      }
+      if (sourceLinkEl) {
+        var extUrl = safeUrl(item.sourceUrl || (ytId ? item.videoUrl : ''));
+        if (extUrl && /^https?:\/\//i.test(extUrl)) {
+          sourceLinkEl.href = extUrl;
+          sourceLinkEl.hidden = false;
+        } else {
+          sourceLinkEl.removeAttribute('href');
+          sourceLinkEl.hidden = true;
+        }
+      }
+
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function close() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if (stage) {
+        var activeVideo = stage.querySelector('video');
+        if (activeVideo && typeof activeVideo.pause === 'function') {
+          activeVideo.pause();
+        }
+        stage.replaceChildren();
+      }
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!modal.hidden && e.key === 'Escape') close();
+    });
+
+    return { open: open, close: close };
+  }
+
+  /* -------------------------------------------------------------
+   * Card Builders for Each Editorial Format
+   * ----------------------------------------------------------- */
+  function buildNewspaperCard(item, lightbox) {
+    var card = el(
+      'article',
+      'chamber-card bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between h-full'
+    );
+    card.setAttribute('data-category', item.category);
+
+    var top = el('div', 'flex flex-col');
+    var imgSrc = safeUrl(item.imageUrl);
+    if (imgSrc) {
+      var thumbBtn = el(
+        'button',
+        'group relative block w-full overflow-hidden border-b border-outline-variant bg-deep-navy/5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary'
+      );
+      thumbBtn.type = 'button';
+      thumbBtn.setAttribute('aria-label', 'View full newspaper clipping: ' + item.title);
+
+      var img = document.createElement('img');
+      img.src = imgSrc;
+      img.alt = item.altText || item.title;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 640;
+      img.height = 420;
+      img.className = 'card-media-img w-full aspect-[16/10] object-cover';
+      thumbBtn.appendChild(img);
+
+      var badge = el(
+        'span',
+        'absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-deep-navy/90 text-ivory font-mono text-[11px] border border-antique-gold/50',
+        ''
+      );
+      badge.appendChild(createIcon('zoom_in', 'text-[14px] text-antique-gold'));
+      badge.appendChild(document.createTextNode('View Clipping'));
+      thumbBtn.appendChild(badge);
+
+      thumbBtn.addEventListener('click', function () {
+        if (lightbox) lightbox.open(item, thumbBtn);
+      });
+      top.appendChild(thumbBtn);
+    }
+
+    var body = el('div', 'p-6 flex flex-col gap-2.5');
+    var metaRow = el('div', 'flex flex-wrap items-center justify-between gap-2');
+    metaRow.appendChild(
+      el(
+        'span',
+        'font-mono text-label-sm text-antique-gold-text uppercase',
+        item.publicationOrChannel || 'Newspaper Feature'
+      )
+    );
+    if (item.publicationDate) {
+      metaRow.appendChild(
+        el('span', 'font-mono text-label-sm text-on-surface-variant', formatDateDisplay(item.publicationDate))
+      );
+    }
+    body.appendChild(metaRow);
+    body.appendChild(el('h3', 'font-headline text-headline-sm text-on-surface', item.title));
+    if (item.description) {
+      body.appendChild(el('p', 'font-body text-body-md leading-[1.6] text-on-surface-variant', item.description));
+    }
+    top.appendChild(body);
+    card.appendChild(top);
+
+    var footer = el(
+      'footer',
+      'px-6 py-4 border-t border-outline-variant bg-surface-container flex flex-wrap items-center justify-between gap-3'
+    );
+    if (imgSrc) {
+      var viewBtn = el(
+        'button',
+        'btn-link-chambers font-label text-label-lg text-primary hover:text-antique-gold-text',
+        'View Full Image'
+      );
+      viewBtn.type = 'button';
+      viewBtn.appendChild(createIcon('open_in_full', 'text-[15px]'));
+      viewBtn.addEventListener('click', function () {
+        if (lightbox) lightbox.open(item, viewBtn);
+      });
+      footer.appendChild(viewBtn);
+    }
+    var extUrl = safeUrl(item.sourceUrl);
+    if (extUrl && /^https?:\/\//i.test(extUrl)) {
+      var srcA = el(
+        'a',
+        'btn-link-chambers font-label text-label-md text-on-surface-variant hover:text-primary',
+        'Source Link'
+      );
+      srcA.href = extUrl;
+      srcA.target = '_blank';
+      srcA.rel = 'noopener noreferrer';
+      srcA.appendChild(createIcon('open_in_new', 'text-[14px]'));
+      footer.appendChild(srcA);
+    }
+    card.appendChild(footer);
+    return card;
+  }
+
+  function buildVideoCard(item, videoCtrl) {
+    var card = el(
+      'article',
+      'chamber-card bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between h-full'
+    );
+    card.setAttribute('data-category', item.category);
+
+    var top = el('div', 'flex flex-col');
+    var playTrigger = el(
+      'button',
+      'group relative block w-full aspect-video overflow-hidden border-b border-outline-variant bg-deep-navy text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary'
+    );
+    playTrigger.type = 'button';
+    playTrigger.setAttribute('aria-label', 'Play video: ' + item.title);
+
+    var ytId = item.mediaType === 'youtube' ? extractYtId(item.videoUrl) : null;
+    var posterSrc = safeUrl(item.imageUrl) || (ytId ? 'https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg' : '');
+    if (posterSrc) {
+      var img = document.createElement('img');
+      img.src = posterSrc;
+      img.alt = item.altText || item.title;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 640;
+      img.height = 360;
+      img.className = 'card-media-img w-full h-full object-cover opacity-90 group-hover:opacity-100';
+      playTrigger.appendChild(img);
+    }
+
+    var scrim = el('span', 'absolute inset-0 bg-deep-navy/40 flex items-center justify-center');
+    var playCircle = el(
+      'span',
+      'w-14 h-14 rounded-full bg-antique-gold text-deep-navy border-2 border-ivory/80 flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-105'
+    );
+    playCircle.appendChild(createIcon('play_arrow', 'text-[28px]'));
+    scrim.appendChild(playCircle);
+    playTrigger.appendChild(scrim);
+
+    playTrigger.appendChild(
+      el(
+        'span',
+        'absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-deep-navy/90 border border-antique-gold/50 font-mono text-[11px] uppercase text-antique-gold',
+        item.mediaType === 'mp4' ? 'MP4 Video' : 'YouTube Appearance'
+      )
+    );
+
+    playTrigger.addEventListener('click', function () {
+      if (videoCtrl) videoCtrl.open(item, playTrigger);
+    });
+    top.appendChild(playTrigger);
+
+    var body = el('div', 'p-6 flex flex-col gap-2');
+    var metaRow = el('div', 'flex flex-wrap items-center justify-between gap-2');
+    metaRow.appendChild(
+      el(
+        'span',
+        'font-mono text-label-sm text-antique-gold-text uppercase',
+        item.publicationOrChannel || CATEGORY_LABELS[item.category] || 'Video Appearance'
+      )
+    );
+    if (item.publicationDate) {
+      metaRow.appendChild(
+        el('span', 'font-mono text-label-sm text-on-surface-variant', formatDateDisplay(item.publicationDate))
+      );
+    }
+    body.appendChild(metaRow);
+    body.appendChild(el('h3', 'font-headline text-headline-sm text-on-surface', item.title));
+    if (item.description) {
+      body.appendChild(el('p', 'font-body text-body-md leading-[1.6] text-on-surface-variant', item.description));
+    }
+    top.appendChild(body);
+    card.appendChild(top);
+
+    var footer = el(
+      'footer',
+      'px-6 py-4 border-t border-outline-variant bg-surface-container flex items-center justify-between gap-3'
+    );
+    var watchBtn = el(
+      'button',
+      'btn-link-chambers font-label text-label-lg text-primary hover:text-antique-gold-text',
+      'Watch Video'
+    );
+    watchBtn.type = 'button';
+    watchBtn.appendChild(createIcon('play_circle', 'text-[16px]'));
+    watchBtn.addEventListener('click', function () {
+      if (videoCtrl) videoCtrl.open(item, watchBtn);
+    });
+    footer.appendChild(watchBtn);
+    card.appendChild(footer);
+    return card;
+  }
+
+  function buildPhotoCard(item, lightbox) {
+    var card = el(
+      'figure',
+      'chamber-card bg-surface border border-outline-variant rounded-sm overflow-hidden flex flex-col justify-between h-full'
+    );
+    card.setAttribute('data-category', item.category);
+
+    var imgSrc = safeUrl(item.imageUrl);
+    if (imgSrc) {
+      var btn = el(
+        'button',
+        'group relative block w-full overflow-hidden border-b border-outline-variant bg-deep-navy/5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary'
+      );
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Open full photograph: ' + item.title);
+
+      var img = document.createElement('img');
+      img.src = imgSrc;
+      img.alt = item.altText || item.title;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 640;
+      img.height = 480;
+      img.className = 'card-media-img w-full aspect-[4/3] object-cover';
+      btn.appendChild(img);
+
+      btn.addEventListener('click', function () {
+        if (lightbox) lightbox.open(item, btn);
+      });
+      card.appendChild(btn);
+    }
+
+    var caption = el('figcaption', 'p-5 flex flex-col gap-1.5');
+    var metaRow = el('div', 'flex flex-wrap items-center justify-between gap-2');
+    metaRow.appendChild(
+      el(
+        'span',
+        'font-mono text-label-sm text-antique-gold-text uppercase',
+        CATEGORY_LABELS[item.category] || 'Photograph'
+      )
+    );
+    if (item.publicationDate) {
+      metaRow.appendChild(
+        el('span', 'font-mono text-label-sm text-on-surface-variant', formatDateDisplay(item.publicationDate))
+      );
+    }
+    caption.appendChild(metaRow);
+    caption.appendChild(el('span', 'font-headline text-headline-sm text-on-surface', item.title));
+    if (item.description) {
+      caption.appendChild(el('p', 'font-body text-body-sm leading-[1.6] text-on-surface-variant', item.description));
+    }
+    card.appendChild(caption);
+    return card;
+  }
+
+  function buildCardForItem(item, lightbox, videoCtrl) {
+    if (item.mediaType === 'mp4' || item.mediaType === 'youtube' || item.category === 'news-channel' || item.category === 'video-interviews') {
+      if (item.mediaType === 'mp4' || item.mediaType === 'youtube') {
+        return buildVideoCard(item, videoCtrl);
+      }
+    }
+    if (item.mediaType === 'newspaper' || item.category === 'newspaper') {
+      return buildNewspaperCard(item, lightbox);
+    }
+    return buildPhotoCard(item, lightbox);
+  }
+
+  function buildEmptyState(titleText, bodyText) {
+    var box = el(
+      'div',
+      'bg-surface border border-outline-variant rounded-sm p-8 lg:p-12 text-center flex flex-col items-center gap-3'
+    );
+    var iconWrap = el(
+      'div',
+      'w-12 h-12 rounded-sm bg-deep-navy/5 border border-antique-gold/50 flex items-center justify-center'
+    );
+    iconWrap.appendChild(createIcon('newspaper', 'text-[24px] text-antique-gold-text'));
+    box.appendChild(iconWrap);
+    box.appendChild(el('h3', 'font-headline text-headline-sm text-on-surface', titleText));
+    box.appendChild(el('p', 'font-body text-body-md text-on-surface-variant max-w-xl', bodyText));
+    return box;
+  }
+
+  /* -------------------------------------------------------------
+   * Dedicated /media Page Initialization
+   * ----------------------------------------------------------- */
+  function initMediaPage(items, lightbox, videoCtrl) {
+    var root = document.getElementById('media-gallery-root');
+    if (!root) return;
+
+    var emptyNotice = document.getElementById('media-empty-notice');
+    var sectionsWrap = document.getElementById('media-sections-wrap');
+    var newspaperSection = document.getElementById('newspaper-coverage');
+    var newspaperGrid = document.getElementById('newspaper-grid');
+    var videoSection = document.getElementById('video-coverage');
+    var videoGrid = document.getElementById('video-grid');
+    var photoSection = document.getElementById('photography-gallery');
+    var photoGrid = document.getElementById('photography-grid');
+    var statusRegion = document.getElementById('media-filter-status');
+    var filterTabs = document.querySelectorAll('.media-filter-tab');
+    var currentFilter = 'all';
+
+    function render(category) {
+      currentFilter = category || 'all';
+      var filtered = items.filter(function (item) {
+        return currentFilter === 'all' || item.category === currentFilter;
+      });
+
+      filterTabs.forEach(function (btn) {
+        var active = btn.getAttribute('data-media-filter') === currentFilter;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('bg-primary', active);
+        btn.classList.toggle('text-on-primary', active);
+        btn.classList.toggle('border-primary', active);
+        btn.classList.toggle('bg-surface', !active);
+        btn.classList.toggle('text-on-surface', !active);
+        btn.classList.toggle('border-outline-variant', !active);
+      });
+
+      if (statusRegion) {
+        statusRegion.textContent =
+          filtered.length === 0
+            ? 'Showing ' + (CATEGORY_LABELS[currentFilter] || 'Media') + ': Media coverage will be added here.'
+            : 'Showing ' + filtered.length + ' verified media item(s) under ' + (CATEGORY_LABELS[currentFilter] || 'All Media') + '.';
+      }
+
+      if (filtered.length === 0) {
+        if (emptyNotice) emptyNotice.hidden = false;
+        if (sectionsWrap) sectionsWrap.hidden = true;
+        return;
+      }
+
+      if (emptyNotice) emptyNotice.hidden = true;
+      if (sectionsWrap) sectionsWrap.hidden = false;
+
+      if (newspaperGrid) newspaperGrid.replaceChildren();
+      if (videoGrid) videoGrid.replaceChildren();
+      if (photoGrid) photoGrid.replaceChildren();
+
+      var newspaperCount = 0;
+      var videoCount = 0;
+      var photoCount = 0;
+
+      filtered.forEach(function (item) {
+        if (item.mediaType === 'mp4' || item.mediaType === 'youtube') {
+          if (videoGrid) {
+            videoGrid.appendChild(buildVideoCard(item, videoCtrl));
+            videoCount++;
+          }
+        } else if (item.mediaType === 'newspaper' || item.category === 'newspaper') {
+          if (newspaperGrid) {
+            newspaperGrid.appendChild(buildNewspaperCard(item, lightbox));
+            newspaperCount++;
+          }
+        } else if (photoGrid) {
+          photoGrid.appendChild(buildPhotoCard(item, lightbox));
+          photoCount++;
+        }
+      });
+
+      if (newspaperSection) newspaperSection.hidden = newspaperCount === 0;
+      if (videoSection) videoSection.hidden = videoCount === 0;
+      if (photoSection) photoSection.hidden = photoCount === 0;
+    }
+
+    filterTabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-media-filter') || 'all';
+        render(cat);
+      });
+    });
+
+    // Optional category query param support (?category=newspaper)
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var requested = params.get('category');
+      if (requested && CATEGORY_LABELS[requested]) {
+        currentFilter = requested;
+      }
+    } catch {}
+
+    render(currentFilter);
+
+    // Expose safe refresh hook for dynamic inspection & future API updates
+    window.CHAMBERS_MEDIA_REFRESH = function (overrideItems) {
+      if (Array.isArray(overrideItems)) {
+        items = overrideItems.filter(function (i) {
+          return i && i.published !== false && i.title;
+        });
+      }
+      render(currentFilter);
+    };
+  }
+
+  /* -------------------------------------------------------------
+   * Homepage "IN THE MEDIA" Preview Section
+   * ----------------------------------------------------------- */
+  function initHomeMediaPreview(items, lightbox, videoCtrl) {
+    var container = document.getElementById('home-media-grid');
+    if (!container) return;
+
+    function renderHome(sourceItems) {
+      container.replaceChildren();
+      var published = sourceItems.filter(function (i) {
+        return i && i.published !== false && i.title;
+      });
+      if (!published.length) {
+        var emptyBox = buildEmptyState(
+          'Media coverage will be added here.',
+          'Verified newspaper cuttings, news channel appearances, interviews, and professional photographs of Advocate B.S. Tailor will be published in the Media & Press archive.'
+        );
+        emptyBox.classList.add('md:col-span-3');
+        container.appendChild(emptyBox);
+        return;
+      }
+
+      var featured = published.filter(function (i) { return i.featuredOnHome; });
+      var preview = (featured.length ? featured : published).slice(0, 3);
+      preview.forEach(function (item) {
+        container.appendChild(buildCardForItem(item, lightbox, videoCtrl));
+      });
+    }
+
+    renderHome(items);
+    window.CHAMBERS_HOME_MEDIA_REFRESH = function (overrideItems) {
+      renderHome(Array.isArray(overrideItems) ? overrideItems : []);
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', async function () {
+    var lightbox = createLightboxController();
+    var videoCtrl = createVideoController();
+    var items = await resolveCatalogItems();
+    initMediaPage(items, lightbox, videoCtrl);
+    initHomeMediaPreview(items, lightbox, videoCtrl);
+  });
+})();

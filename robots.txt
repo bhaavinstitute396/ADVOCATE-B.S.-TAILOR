@@ -19,5 +19,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-# Production Sitemap URL remains pending until SITE_ORIGIN is configured at deployment:
-# PENDING_PRODUCTION_DOMAIN: Sitemap: {{SITE_ORIGIN}}/sitemap.xml
+Sitemap: https://bs-tailor-advocate.vercel.app/sitemap.xml

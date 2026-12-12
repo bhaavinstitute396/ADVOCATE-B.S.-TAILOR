@@ -171,7 +171,27 @@ function transformWithOrigin(content, ext) {
 
 function serveStaticFile(reqPath, res) {
   let cleanPath = decodeURIComponent(reqPath.split('?')[0]);
+  if (cleanPath === '/index.html') {
+    res.writeHead(301, { Location: '/', ...getSecurityHeaders() });
+    res.end();
+    return;
+  }
+  if (cleanPath.length > 1 && cleanPath.endsWith('/')) {
+    const trimmed = cleanPath.replace(/\/+$/, '') || '/';
+    res.writeHead(301, { Location: trimmed, ...getSecurityHeaders() });
+    res.end();
+    return;
+  }
+  if (cleanPath.endsWith('.html') && cleanPath !== '/404.html') {
+    const cleanTarget = cleanPath.slice(0, -5) || '/';
+    res.writeHead(301, { Location: cleanTarget, ...getSecurityHeaders() });
+    res.end();
+    return;
+  }
   if (cleanPath === '/') cleanPath = '/index.html';
+  else if (!path.extname(cleanPath) && fs.existsSync(path.join(ROOT_DIR, cleanPath.slice(1) + '.html'))) {
+    cleanPath = cleanPath + '.html';
+  }
 
   const resolvedPath = path.resolve(ROOT_DIR, '.' + cleanPath);
   if (!resolvedPath.startsWith(ROOT_DIR)) {
