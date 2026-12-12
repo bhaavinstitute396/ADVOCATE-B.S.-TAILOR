@@ -1,6 +1,6 @@
 # Exclude local Node dev server, local enquiry logs, design notes, and Stitch source archives from Vercel production deployment
 server.js
-data/
+/data/
 .env
 .env.*
 chambers_legal_portfolio_design_system.md
