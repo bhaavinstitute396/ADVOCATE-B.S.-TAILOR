@@ -223,7 +223,8 @@ function serveStaticFile(reqPath, res) {
 
     const ext = path.extname(resolvedPath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    const cacheControl = ext === '.html' ? 'no-cache' : 'public, max-age=86400';
+    const cacheControl =
+      ext === '.html' || ext === '.css' || ext === '.js' ? 'no-cache, must-revalidate' : 'public, max-age=86400';
 
     if (ext === '.html' || ext === '.xml' || ext === '.txt') {
       fs.readFile(resolvedPath, 'utf8', (readErr, data) => {
