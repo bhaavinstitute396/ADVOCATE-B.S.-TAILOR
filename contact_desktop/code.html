@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Chambers — [Advocate Full Name]</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#101D35',
+        'antique-gold': '#C6A15B',
+        'antique-gold-text': '#775A1A',
+        'antique-gold-tint': '#FFEFD7',
+        'ivory': '#F8F7F3',
+        'charcoal': '#252525',
+        'primary': '#101D35',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#243049',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#C6A15B',
+        'on-secondary': '#101D35',
+        'surface': '#F8F7F3',
+        'surface-container-low': '#F2F1ED',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E3E2DF',
+        'on-surface': '#252525',
+        'on-surface-variant': '#464744',
+        'outline': '#72726F',
+        'outline-variant': '#E3E2DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Header -->
+    <header class="sticky top-0 z-30 bg-surface-container border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../home-desktop/HomeDesktop.html" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <div class="w-10 h-10 rounded-sm bg-deep-navy border border-antique-gold flex items-center justify-center shrink-0">
+            <span class="font-display text-headline-sm text-antique-gold" data-design-text-token="headline-sm">A</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">[Advocate Full Name]</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Advocate · Rajasthan High Court</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../home-desktop/HomeDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change py-1" data-design-text-token="label-lg">Home</a>
+          <a href="../about-desktop/AboutDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change py-1" data-design-text-token="label-lg">About</a>
+          <a href="../practice-insights-desktop/PracticeInsightsDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change py-1" data-design-text-token="label-lg">Practice Areas</a>
+          <a href="../about-desktop/AboutDesktop.html#experience" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change py-1" data-design-text-token="label-lg">Experience</a>
+          <a href="../practice-insights-desktop/PracticeInsightsDesktop.html#insights" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change py-1" data-design-text-token="label-lg">Legal Insights</a>
+          <a href="../contact-desktop/ContactDesktop.html" class="font-label text-label-lg text-primary border-b-2 border-antique-gold py-1" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <a href="../contact-desktop/ContactDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container shrink-0">
+          <span data-design-text-token="label-lg">Schedule a Consultation</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+
+      <!-- Page Banner -->
+      <section class="bg-surface-container border-b border-outline-variant py-section-sm">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-3">
+          <span class="font-label text-label-md text-antique-gold-text uppercase tracking-wider" data-design-text-token="label-md">Chambers Correspondence</span>
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface" data-design-text-token="display-lg">Contact Chambers</h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+            For procedural enquiries or to request an appointment, please use the chambers contact details or enquiry form below.
+          </p>
+        </div>
+      </section>
+
+      <!-- Contact Details + Enquiry Form -->
+      <section class="bg-surface py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left: Contact Details & Map Placeholder -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="bg-surface-container border border-outline-variant rounded-sm p-6 flex flex-col gap-gutter-lg">
+              <div class="flex items-start gap-3 border-b border-outline-variant pb-4">
+                <span class="material-symbols-outlined text-[20px] text-antique-gold-text mt-0.5" aria-hidden="true">location_on</span>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-antique-gold-text uppercase" data-design-text-token="label-sm">Chambers Address</span>
+                  <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">[Office / Chamber Number Placeholder, Near Rajasthan High Court, Jodhpur / Jaipur, Rajasthan – PIN]</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 border-b border-outline-variant pb-4">
+                <span class="material-symbols-outlined text-[20px] text-antique-gold-text mt-0.5" aria-hidden="true">call</span>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-antique-gold-text uppercase" data-design-text-token="label-sm">Telephone</span>
+                  <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">[+91-XXXX-XXXXXX]</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-antique-gold-text mt-0.5" aria-hidden="true">mail</span>
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-antique-gold-text uppercase" data-design-text-token="label-sm">Professional Email</span>
+                  <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">[advocate@chambers-placeholder.in]</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Google Maps Placeholder -->
+            <div class="bg-surface-container border border-outline-variant rounded-sm p-4 flex flex-col gap-3">
+              <div class="w-full h-64 bg-surface-container-low border border-outline-variant rounded-sm flex flex-col items-center justify-center gap-2 p-6 text-center">
+                <span class="material-symbols-outlined text-[32px] text-antique-gold-text" aria-hidden="true">map</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Google Maps Location Placeholder</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">[Interactive map embed to be linked to verified Chambers coordinates near Rajasthan High Court]</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Simple Enquiry Form -->
+          <div class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-sm p-6 lg:p-8 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-1 border-b border-outline-variant pb-4">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Chambers Enquiry Form</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Please share your contact details and a brief, non-confidential summary of your enquiry.</p>
+            </div>
+
+            <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault(); document.getElementById(&#39;form-status&#39;).hidden = false;">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full Name</span>
+                  <input type="text" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-sm border border-outline-variant bg-surface-container text-on-surface font-body text-body-md placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Address</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                    <input type="email" required placeholder="name@domain.com" inputmode="email" class="w-full pl-10 pr-3.5 py-2.5 rounded-sm border border-outline-variant bg-surface-container text-on-surface font-body text-body-md placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  </div>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Telephone Number</span>
+                  <input type="tel" placeholder="+91-XXXX-XXXXXX" inputmode="tel" class="w-full px-3.5 py-2.5 rounded-sm border border-outline-variant bg-surface-container text-on-surface font-body text-body-md placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-1.5 w-full">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Subject / Category</span>
+                  <select class="w-full px-3.5 py-2.5 rounded-sm border border-outline-variant bg-surface-container text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                    <option>General Chambers Enquiry</option>
+                    <option>Civil Law</option>
+                    <option>Criminal Law</option>
+                    <option>Constitutional Law</option>
+                    <option>Property Disputes</option>
+                    <option>Corporate &amp; Commercial Law</option>
+                    <option>Family Law</option>
+                    <option>Writ Petitions &amp; Legal Matters</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-1.5 w-full">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Brief Message</span>
+                <textarea rows="4" required placeholder="Outline your enquiry without including confidential case documents..." class="w-full px-3.5 py-2.5 rounded-sm border border-outline-variant bg-surface-container text-on-surface font-body text-body-md placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+              </label>
+
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Note: Submitting this form does not create an advocate-client relationship.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+                  <span data-design-text-token="label-lg">Send Chambers Enquiry</span>
+                </button>
+                <span id="form-status" hidden class="font-body text-body-sm text-antique-gold-text" data-design-text-token="body-sm">
+                  Enquiry recorded (placeholder preview).
+                </span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Desktop Footer -->
+    <footer class="bg-deep-navy text-on-primary border-t border-antique-gold/30 py-section-sm">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-lg border-b border-on-primary/15">
+          <div class="md:col-span-5 flex flex-col gap-2">
+            <span class="font-headline text-headline-sm text-on-primary" data-design-text-token="headline-sm">[Advocate Full Name]</span>
+            <span class="font-body text-body-sm text-on-primary/80" data-design-text-token="body-sm">Advocate · Practising Before the Rajasthan High Court</span>
+            <span class="font-label text-label-sm text-antique-gold" data-design-text-token="label-sm">Bar Council Enrolment: [R/XXXX/YYYY — Placeholder]</span>
+          </div>
+          <div class="md:col-span-4 flex flex-col gap-2">
+            <span class="font-label text-label-md text-antique-gold uppercase" data-design-text-token="label-md">Chambers Contact</span>
+            <span class="font-body text-body-sm text-on-primary/80" data-design-text-token="body-sm">[Office Address Placeholder, Rajasthan]</span>
+            <span class="font-body text-body-sm text-on-primary/80" data-design-text-token="body-sm">[+91-XXXX-XXXXXX] · [advocate@chambers-placeholder.in]</span>
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-2">
+            <span class="font-label text-label-md text-antique-gold uppercase" data-design-text-token="label-md">Navigation</span>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="../home-desktop/HomeDesktop.html" class="font-body text-body-sm text-on-primary/80 hover:text-antique-gold" data-design-text-token="body-sm">Home</a>
+              <a href="../about-desktop/AboutDesktop.html" class="font-body text-body-sm text-on-primary/80 hover:text-antique-gold" data-design-text-token="body-sm">About</a>
+              <a href="../practice-insights-desktop/PracticeInsightsDesktop.html" class="font-body text-body-sm text-on-primary/80 hover:text-antique-gold" data-design-text-token="body-sm">Practice Areas</a>
+              <a href="../about-desktop/AboutDesktop.html#experience" class="font-body text-body-sm text-on-primary/80 hover:text-antique-gold" data-design-text-token="body-sm">Experience</a>
+              <a href="../practice-insights-desktop/PracticeInsightsDesktop.html#insights" class="font-body text-body-sm text-on-primary/80 hover:text-antique-gold" data-design-text-token="body-sm">Legal Insights</a>
+              <a href="../contact-desktop/ContactDesktop.html" class="font-body text-body-sm text-on-primary/80 hover:text-antique-gold" data-design-text-token="body-sm">Contact</a>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-2 text-on-primary/70">
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">© 2026 [Advocate Full Name]. All rights reserved.</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">Informational website only; not an advertisement or solicitation of legal work.</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

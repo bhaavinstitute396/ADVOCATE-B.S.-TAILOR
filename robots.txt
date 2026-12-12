@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+Disallow: /data/
+Disallow: /server.js
+
+# AI Search Crawlers (Informational portfolio indexing)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Production Sitemap URL remains pending until SITE_ORIGIN is configured at deployment:
+# PENDING_PRODUCTION_DOMAIN: Sitemap: {{SITE_ORIGIN}}/sitemap.xml

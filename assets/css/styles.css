@@ -1,0 +1,489 @@
+/* Chambers Legal Portfolio — Unified Luxury Animation & Interaction System */
+
+:root {
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-reveal: 540ms;
+  --dur-ui: 240ms;
+  --dist-reveal: 14px;
+  --stagger-step: 80ms;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Offset anchor targets beneath 80px fixed/sticky header */
+[id] {
+  scroll-margin-top: 5.75rem;
+}
+
+#home {
+  scroll-margin-top: 0;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 60;
+  background: #101D35;
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  font-family: "Commissioner", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid #C6A15B;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* 1. Subtle Page Entry Transition (opacity-only so full-bleed hero locks flush to top) */
+@keyframes chambersPageEnter {
+  from {
+    opacity: 0.94;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-main {
+  animation: chambersPageEnter 360ms var(--ease-luxury) both;
+}
+
+/* 2. Unified Sticky/Fixed Header & Animated Gold Navigation Underlines */
+.site-header {
+  z-index: 50;
+  isolation: isolate;
+  transition:
+    background-color 260ms var(--ease-luxury),
+    box-shadow 260ms var(--ease-luxury),
+    border-color 260ms var(--ease-luxury);
+}
+
+.site-header.hero-overlay-header {
+  background-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.site-header.is-scrolled,
+.site-header.menu-open {
+  background-color: #101D35;
+  border-bottom-color: rgba(198, 161, 91, 0.35);
+  box-shadow: 0 10px 28px -12px rgba(7, 13, 25, 0.55);
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background-color: #C6A15B;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-ui) var(--ease-luxury);
+}
+
+.nav-link[aria-current="page"]::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Smooth Mobile Navigation Drawer (no layout jump) */
+.mobile-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  border-top-width: 0;
+  transition:
+    grid-template-rows 300ms var(--ease-luxury),
+    opacity 220ms ease,
+    visibility 300ms ease;
+}
+
+.mobile-drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  border-top-width: 1px;
+}
+
+.mobile-drawer-inner {
+  overflow: hidden;
+}
+
+/* 3. Coordinated Cinematic Hero Entrance */
+@keyframes heroBgDecorFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.1;
+  }
+}
+
+@keyframes heroGoldLine {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--dist-reveal), 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroPortraitReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroAmbientDrift {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  100% {
+    transform: scale3d(1.022, 1.022, 1);
+  }
+}
+
+.hero-bg-decor {
+  animation: heroBgDecorFade 1100ms var(--ease-luxury) 80ms both;
+}
+
+.hero-bg-ambient {
+  animation: heroAmbientDrift 22s ease-in-out 1100ms infinite alternate;
+  will-change: transform;
+}
+
+.hero-line {
+  transform-origin: left center;
+  animation: heroGoldLine 580ms var(--ease-luxury) 180ms both;
+}
+
+.hero-eyebrow {
+  animation: heroFadeUp 540ms var(--ease-luxury) 60ms both;
+}
+
+.hero-identity {
+  animation: heroFadeUp 580ms var(--ease-luxury) 120ms both;
+}
+
+.hero-word {
+  display: inline-block;
+  animation: heroFadeUp 580ms var(--ease-luxury) var(--word-delay, 140ms) both;
+}
+
+.hero-subtitle {
+  animation: heroFadeUp 600ms var(--ease-luxury) 320ms both;
+}
+
+.hero-desc {
+  animation: heroFadeUp 580ms var(--ease-luxury) 440ms both;
+}
+
+.hero-cta-item {
+  animation: heroFadeUp 560ms var(--ease-luxury) var(--cta-delay, 520ms) both;
+}
+
+.hero-meta {
+  animation: heroFadeUp 600ms var(--ease-luxury) 580ms both;
+}
+
+.hero-portrait {
+  animation: heroPortraitReveal 960ms var(--ease-luxury) 80ms both;
+}
+
+.hero-scrim-desktop {
+  background:
+    linear-gradient(
+      90deg,
+      #101D35 0%,
+      rgba(16, 29, 53, 0.95) 34%,
+      rgba(16, 29, 53, 0.72) 52%,
+      rgba(16, 29, 53, 0.16) 71%,
+      rgba(16, 29, 53, 0.24) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16, 29, 53, 0.70) 0%,
+      rgba(16, 29, 53, 0.08) 22%,
+      rgba(16, 29, 53, 0.06) 76%,
+      rgba(16, 29, 53, 0.78) 100%
+    );
+}
+
+.hero-scrim-mobile {
+  background:
+    linear-gradient(
+      180deg,
+      #101D35 0%,
+      rgba(16, 29, 53, 0.85) 14%,
+      rgba(16, 29, 53, 0.18) 32%,
+      rgba(16, 29, 53, 0.06) 54%,
+      rgba(16, 29, 53, 0.72) 82%,
+      #101D35 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(16, 29, 53, 0.35) 0%,
+      rgba(16, 29, 53, 0) 32%
+    );
+}
+
+.page-banner-enter {
+  animation: heroFadeUp 620ms var(--ease-luxury) 40ms both;
+}
+
+/* 4. Unified Scroll Reveal System (Progressively Enhanced via .js-anim) */
+.js-anim [data-reveal]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: translate3d(0, var(--dist-reveal), 0);
+}
+
+.js-anim [data-reveal="fade"]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: none;
+}
+
+.js-anim [data-reveal="left"]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: translate3d(calc(var(--dist-reveal) * -0.75), 0, 0);
+}
+
+.js-anim [data-reveal="right"]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: translate3d(calc(var(--dist-reveal) * 0.75), 0, 0);
+}
+
+.js-anim [data-reveal="scale"]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.js-anim [data-reveal] {
+  transition:
+    opacity var(--dur-reveal) var(--ease-luxury) var(--reveal-delay, 0ms),
+    transform var(--dur-reveal) var(--ease-luxury) var(--reveal-delay, 0ms);
+}
+
+.js-anim [data-reveal][data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* 5. Interactive Practice Area & Editorial Cards */
+.chamber-card {
+  transition:
+    transform 280ms var(--ease-luxury),
+    border-color var(--dur-ui) ease,
+    box-shadow 280ms var(--ease-luxury),
+    background-color var(--dur-ui) ease;
+}
+
+.chamber-card .card-media-img,
+.chamber-card .card-icon {
+  transition: transform 380ms var(--ease-luxury), color var(--dur-ui) ease;
+}
+
+.chamber-card .card-arrow {
+  display: inline-block;
+  transition: transform 240ms var(--ease-luxury);
+}
+
+@media (hover: hover) {
+  .chamber-card:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: #C6A15B;
+    box-shadow: 0 16px 32px -14px rgba(16, 29, 53, 0.16);
+  }
+
+  .chamber-card:hover .card-media-img {
+    transform: scale(1.03);
+  }
+
+  .chamber-card:hover .card-icon {
+    transform: translate3d(0, -2px, 0) scale(1.08);
+  }
+
+  .chamber-card:hover .card-arrow {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+@media (hover: none) {
+  .chamber-card:active {
+    transform: scale(0.99);
+    border-color: #C6A15B;
+  }
+}
+
+/* 6. Premium Button & Interactive Link States */
+.btn-chambers {
+  transition:
+    background-color var(--dur-ui) var(--ease-luxury),
+    border-color var(--dur-ui) var(--ease-luxury),
+    color var(--dur-ui) var(--ease-luxury),
+    transform 200ms var(--ease-luxury),
+    box-shadow var(--dur-ui) var(--ease-luxury);
+}
+
+@media (hover: hover) {
+  .btn-chambers:hover {
+    transform: translate3d(0, -1px, 0);
+    border-color: #C6A15B;
+    box-shadow: 0 8px 18px -10px rgba(16, 29, 53, 0.28);
+  }
+}
+
+.btn-chambers:active {
+  transform: translate3d(0, 1px, 0) scale(0.99);
+  box-shadow: none;
+}
+
+.btn-chambers:focus-visible,
+.btn-link-chambers:focus-visible {
+  outline: 2px solid #C6A15B;
+  outline-offset: 2px;
+}
+
+.btn-link-chambers {
+  transition: color var(--dur-ui) var(--ease-luxury);
+}
+
+/* 7. FAQ Accordion & Modal Entrance */
+details summary {
+  list-style: none;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details .faq-chevron {
+  transition: transform var(--dur-ui) var(--ease-luxury);
+}
+
+details[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.insight-modal-backdrop {
+  background-color: rgba(16, 29, 53, 0.65);
+  backdrop-filter: blur(2px);
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.insight-modal-panel {
+  animation: modalPanelIn 280ms var(--ease-luxury) both;
+}
+
+/* 8. Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .page-main,
+  .hero-bg-decor,
+  .hero-bg-ambient,
+  .hero-line,
+  .hero-eyebrow,
+  .hero-identity,
+  .hero-word,
+  .hero-subtitle,
+  .hero-desc,
+  .hero-cta-item,
+  .hero-meta,
+  .hero-portrait,
+  .page-banner-enter,
+  .insight-modal-panel {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-bg-decor {
+    opacity: 0.1 !important;
+  }
+
+  .js-anim [data-reveal],
+  .chamber-card,
+  .chamber-card .card-media-img,
+  .chamber-card .card-icon,
+  .chamber-card .card-arrow,
+  .btn-chambers,
+  .btn-link-chambers,
+  .site-header,
+  .nav-link::after,
+  .mobile-drawer,
+  details .faq-chevron {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

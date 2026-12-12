@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Chambers Scales of Justice emblem">
+  <circle cx="60" cy="60" r="56" stroke="#C6A15B" stroke-width="1.5" stroke-opacity="0.6"/>
+  <circle cx="60" cy="60" r="48" stroke="#C6A15B" stroke-width="1" stroke-opacity="0.35"/>
+  <!-- Pillar -->
+  <line x1="60" y1="26" x2="60" y2="88" stroke="#C6A15B" stroke-width="2"/>
+  <line x1="44" y1="88" x2="76" y2="88" stroke="#C6A15B" stroke-width="2"/>
+  <line x1="40" y1="93" x2="80" y2="93" stroke="#C6A15B" stroke-width="1.5"/>
+  <!-- Balance beam -->
+  <line x1="28" y1="38" x2="92" y2="38" stroke="#C6A15B" stroke-width="2"/>
+  <circle cx="60" cy="26" r="3" fill="#C6A15B"/>
+  <!-- Left pan -->
+  <path d="M28 38 L20 62 L36 62 Z" stroke="#C6A15B" stroke-width="1.4"/>
+  <path d="M18 62 Q28 70 38 62" stroke="#C6A15B" stroke-width="1.8" fill="#C6A15B" fill-opacity="0.18"/>
+  <!-- Right pan -->
+  <path d="M92 38 L84 62 L100 62 Z" stroke="#C6A15B" stroke-width="1.4"/>
+  <path d="M82 62 Q92 70 102 62" stroke="#C6A15B" stroke-width="1.8" fill="#C6A15B" fill-opacity="0.18"/>
+</svg>
