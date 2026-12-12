@@ -217,38 +217,25 @@
 
     <main id="main-content" class="page-main flex-1 flex flex-col">
 
-      <!-- 1. Full-Bleed Frameless Cinematic Hero Section -->
-      <section id="home" class="relative w-full min-h-[100svh] overflow-hidden bg-deep-navy text-ivory flex flex-col justify-center">
-        <!-- Desktop Right-Side Seamless Portrait Stage (Blends without edge or divider) -->
-        <div class="hero-stage-desktop hidden lg:block absolute inset-y-0 right-0 pointer-events-none select-none overflow-hidden">
-          <div class="hero-portrait-mask w-full h-full">
+      <!-- 1. Full-Bleed Executive Hero Section -->
+      <section id="home" class="hero-canvas relative w-full overflow-hidden text-ivory flex flex-col justify-between">
+        <!-- Desktop Right-Side Portrait Stage (Blends seamlessly into #09172a left & bottom with crisp right bookshelf) -->
+        <div class="hero-stage-desktop hidden lg:block absolute right-0 pointer-events-none select-none overflow-hidden">
+          <div class="w-full h-full">
             <div class="hero-bg-ambient w-full h-full">
               <picture class="w-full h-full block">
                 <source type="image/webp" srcset="/assets/img/advocate-bs-tailor-hero.webp">
-                <img src="/assets/img/advocate-bs-tailor-hero.jpg" alt="Advocate B.S. Tailor (Bhawani Shanker Tailor) in courtroom attire inside dark legal chambers" width="1024" height="576" loading="eager" fetchpriority="high" decoding="sync" class="hero-portrait w-full h-full object-cover">
+                <img src="/assets/img/advocate-bs-tailor-hero.jpg" alt="Advocate B.S. Tailor (Bhawani Shanker Tailor) in courtroom attire inside dark legal chambers" width="1024" height="576" loading="eager" fetchpriority="high" decoding="sync" class="hero-portrait hero-portrait-desktop w-full h-full object-cover">
               </picture>
             </div>
           </div>
           <div class="hero-scrim-desktop absolute inset-0" aria-hidden="true"></div>
         </div>
-        <!-- Full-Width Horizontal Navy Blend Layer across Hero (Guarantees zero seam between columns) -->
+        <!-- Wide Left-to-Right Horizontal Navy Blend Layer across Full Hero -->
         <div class="hero-horizon-blend hidden lg:block absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
-        <!-- Mobile & Tablet Frameless Edge-to-Edge Portrait Stage -->
-        <div class="lg:hidden relative w-full h-[48svh] sm:h-[52svh] min-h-[320px] max-h-[510px] pt-16 sm:pt-20 overflow-hidden pointer-events-none select-none shrink-0">
-          <div class="hero-portrait-mask-mobile w-full h-full">
-            <div class="hero-bg-ambient w-full h-full">
-              <picture class="w-full h-full block">
-                <source type="image/webp" srcset="/assets/img/advocate-bs-tailor-hero.webp">
-                <img src="/assets/img/advocate-bs-tailor-hero.jpg" alt="Advocate B.S. Tailor (Bhawani Shanker Tailor) in courtroom attire inside dark legal chambers" width="1024" height="576" loading="eager" fetchpriority="high" decoding="sync" class="hero-portrait w-full h-full object-cover object-[66%_0%]">
-              </picture>
-            </div>
-          </div>
-          <div class="hero-scrim-mobile absolute inset-0" aria-hidden="true"></div>
-        </div>
-
-        <!-- Left Editorial Content -->
-        <div class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 -mt-8 sm:-mt-12 lg:mt-0 pb-14 sm:pb-16 lg:pt-28 lg:pb-16">
+        <!-- Left Editorial Content (Stacked Top on Mobile, Vertically Centered in Left Column on Desktop) -->
+        <div class="hero-content-wrap relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div class="lg:max-w-[46%] xl:max-w-[45%] flex flex-col gap-4 sm:gap-5 lg:gap-5">
             <p class="hero-eyebrow font-label text-[11px] sm:text-[12px] tracking-[0.26em] text-antique-gold uppercase font-semibold">
               ADVOCATE B.S. TAILOR
@@ -290,6 +277,19 @@
             </div>
             <!-- PLACEHOLDER: Bar Council Enrolment Number — Do not display publicly until verified -->
           </div>
+        </div>
+
+        <!-- Mobile & Tablet Stacked Portrait Stage (Smooth Top & Bottom #09172a Fade) -->
+        <div class="hero-mobile-stage lg:hidden relative w-full overflow-hidden pointer-events-none select-none shrink-0">
+          <div class="hero-portrait-mask-mobile w-full h-full">
+            <div class="hero-bg-ambient w-full h-full">
+              <picture class="w-full h-full block">
+                <source type="image/webp" srcset="/assets/img/advocate-bs-tailor-hero.webp">
+                <img src="/assets/img/advocate-bs-tailor-hero.jpg" alt="Advocate B.S. Tailor (Bhawani Shanker Tailor) in courtroom attire inside dark legal chambers" width="1024" height="576" loading="eager" fetchpriority="high" decoding="sync" class="hero-portrait hero-portrait-mobile w-full h-full object-cover">
+              </picture>
+            </div>
+          </div>
+          <div class="hero-scrim-mobile absolute inset-0" aria-hidden="true"></div>
         </div>
       </section>
 
