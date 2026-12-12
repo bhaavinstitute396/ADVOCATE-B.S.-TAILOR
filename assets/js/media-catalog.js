@@ -1,28 +1,13 @@
 /**
  * Chambers of Advocate B.S. Tailor — Media & Press Coverage Catalog
  *
- * INTEGRITY NOTICE:
- *   Keep `items` empty (`[]`) or populated strictly with authentic, verified
- *   photographs, newspaper clippings, and video appearances.
- *   Never add fabricated headlines, dates, publications, or stock images.
+ * Central JSON manifest source: /assets/data/media-manifest.json
+ * Static fallback records below mirror verified items in media-manifest.json
+ * so gallery rendering remains instantaneous even offline or before fetch resolves.
  *
- * PRODUCTION ADMIN / UPLOAD ARCHITECTURE SPECIFICATION (NOT PUBLICLY EXPOSED):
- *   Because this Vercel site is currently static HTML without a connected database,
- *   file-storage bucket, or authentication provider, uploads are intentionally NOT
- *   exposed on the frontend. Once configured in production, connect `fetchUrl` to
- *   a protected backend API using:
- *     1. Admin Auth: HTTP-only signed session cookie (Auth.js / Clerk / Vercel OIDC
- *        or server-verified TOTP + bcrypt credential hash in env vars).
- *     2. Object Storage: Pre-signed direct upload URLs to Vercel Blob / Cloudflare R2 / S3
- *        with strict server-side MIME & magic-byte checks:
- *        - Images (`photograph`, `newspaper`): image/jpeg, image/png, image/webp (<= 5 MB)
- *        - Videos (`mp4`): video/mp4 H.264/AAC (<= 100 MB), streamed with Range support
- *        - External Video (`youtube`): server-validated youtube.com / youtu.be video ID
- *     3. Database Metadata Schema (`media_items` table in Postgres / Supabase):
- *        id, title, category ('newspaper'|'news-channel'|'video-interviews'|'photographs'|'events'),
- *        media_type ('newspaper'|'photograph'|'mp4'|'youtube'), publication_or_channel,
- *        publication_date, description, asset_url, thumbnail_url, source_url,
- *        featured_on_home (boolean), published (boolean), created_at, updated_at.
+ * Administrators may edit titles, descriptions, categories, dates, source names,
+ * and `published` flags directly inside /assets/data/media-manifest.json
+ * (or connect a protected backend CMS endpoint returning the same JSON contract).
  */
 (function () {
   'use strict';
@@ -83,17 +68,108 @@
     }
   }
 
+  var FALLBACK_ITEMS = [
+    {
+      id: 'media-photo-01',
+      filePath: '/assets/media/attari-wagah-border-ceremony.jpg',
+      thumbnailPath: '/assets/media/attari-wagah-border-ceremony.jpg',
+      mediaType: 'photograph',
+      category: 'photographs',
+      title: 'Beating Retreat Ceremony at Attari–Wagah Border',
+      description:
+        'Evening photograph captured from the public spectator stands overlooking the Beating Retreat ceremony at the Attari–Wagah border crossing, showing ceremonial border guards approaching the iron gate before crowded amphitheatre seating against the sunset horizon.',
+      altText:
+        'Evening view from spectator stands overlooking the Beating Retreat ceremony at the Attari–Wagah border crossing',
+      sourceName: 'Public Visit Photograph',
+      publicationDate: null,
+      sourceUrl: null,
+      width: 1024,
+      height: 768,
+      featuredOnHome: false,
+      published: true
+    },
+    {
+      id: 'media-event-02',
+      filePath: '/assets/media/advocate-bs-tailor-bsf-personnel.jpg',
+      thumbnailPath: '/assets/media/advocate-bs-tailor-bsf-personnel.jpg',
+      mediaType: 'photograph',
+      category: 'events',
+      title: 'Advocate B.S. Tailor with Border Security Force Personnel',
+      description:
+        'Advocate B.S. Tailor (Bhawani Shanker Tailor) photographed beside a uniformed Border Security Force (BSF) personnel member in camouflage attire near crowded concrete stadium galleries during a public border ceremony gathering.',
+      altText:
+        'Advocate B.S. Tailor photographed beside a uniformed Border Security Force personnel member near crowded stadium galleries',
+      sourceName: 'Attari–Wagah Spectator Gallery Visit',
+      publicationDate: null,
+      sourceUrl: null,
+      width: 1024,
+      height: 768,
+      featuredOnHome: true,
+      published: true
+    },
+    {
+      id: 'media-event-03',
+      filePath: '/assets/media/advocate-bs-tailor-officer-handshake.jpg',
+      thumbnailPath: '/assets/media/advocate-bs-tailor-officer-handshake.jpg',
+      mediaType: 'photograph',
+      category: 'events',
+      title: 'Public Gathering Felicitation & Handshake with Uniformed Officer',
+      description:
+        'Advocate B.S. Tailor, wearing a white collared shirt with lapel microphone and cap, exchanging a cordial handshake with a garlanded uniformed officer beneath an outdoor tent canopy beside a presentation table holding golden trophies and seated guests.',
+      altText:
+        'Advocate B.S. Tailor shaking hands with a garlanded uniformed officer beneath a canopy tent beside presentation trophies',
+      sourceName: 'Community Gathering Photograph',
+      publicationDate: null,
+      sourceUrl: null,
+      width: 1024,
+      height: 768,
+      featuredOnHome: true,
+      published: true
+    },
+    {
+      id: 'media-photo-04',
+      filePath: '/assets/media/advocate-bs-tailor-safa-greeting.jpg',
+      thumbnailPath: '/assets/media/advocate-bs-tailor-safa-greeting.jpg',
+      mediaType: 'photograph',
+      category: 'photographs',
+      title: 'Community Greeting Wearing Traditional Rajasthani Safa',
+      description:
+        'Advocate B.S. Tailor, dressed in a grey kurta with a tricolour pin and traditional patterned Rajasthani safa (turban), greeting a fellow participant wearing a tricolour rosette beneath saffron-and-white tent drapes during an outdoor civic celebration.',
+      altText:
+        'Advocate B.S. Tailor in grey kurta and patterned Rajasthani safa greeting a participant with a tricolour rosette',
+      sourceName: 'Civic Gathering Photograph',
+      publicationDate: null,
+      sourceUrl: null,
+      width: 1024,
+      height: 1024,
+      featuredOnHome: true,
+      published: true
+    },
+    {
+      id: 'media-event-05',
+      filePath: '/assets/media/advocate-bs-tailor-garland-felicitation.jpg',
+      thumbnailPath: '/assets/media/advocate-bs-tailor-garland-felicitation.jpg',
+      mediaType: 'photograph',
+      category: 'events',
+      title: 'Marigold Garland Felicitation at Outdoor Community Programme',
+      description:
+        'Advocate B.S. Tailor receiving a traditional orange marigold garland felicitation during an outdoor community function framed by saffron-and-white tent drapes, with elders wearing traditional turbans seated nearby and civic participants observing in the background.',
+      altText:
+        'Advocate B.S. Tailor receiving an orange marigold garland during an outdoor civic gathering',
+      sourceName: 'Civic Gathering Photograph',
+      publicationDate: null,
+      sourceUrl: null,
+      width: 1024,
+      height: 768,
+      featuredOnHome: false,
+      published: true
+    }
+  ];
+
   window.CHAMBERS_MEDIA_CATALOG = {
-    endpoint: null, // Optional: '/api/media' when a persistent backend is connected
+    endpoint: '/assets/data/media-manifest.json',
     categories: CATEGORIES,
-    /**
-     * Populated only when authentic, verified media files are supplied by Advocate B.S. Tailor.
-     * Expected item keys:
-     *   id, title, category, mediaType ('newspaper'|'photograph'|'mp4'|'youtube'),
-     *   publicationOrChannel, publicationDate, description, imageUrl, altText,
-     *   videoUrl, sourceUrl, featuredOnHome, published
-     */
-    items: [],
+    items: FALLBACK_ITEMS,
     helpers: {
       extractYouTubeId: extractYouTubeId,
       isSafeMediaUrl: isSafeMediaUrl

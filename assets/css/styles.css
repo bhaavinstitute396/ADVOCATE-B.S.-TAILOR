@@ -461,6 +461,10 @@
   transition: transform 380ms var(--ease-luxury), color var(--dur-ui) ease;
 }
 
+.card-media-photo {
+  object-position: 50% 20%;
+}
+
 .chamber-card .card-arrow {
   display: inline-block;
   transition: transform 240ms var(--ease-luxury);
